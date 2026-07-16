@@ -1,0 +1,59 @@
+## Employee Catalog API Automation Framework
+This framework features a production-ready, component-isolated automated test suite built for the Employee Catalog Management REST API. It handles the complete lifecycle (CRUD) of an employee record, authenticates via a Bearer token, and isolates test data construction, HTTP configuration, and execution layers.
+------------------------------
+##  Technology Stack & Versions
+
+* Language: Java 21 (LTS)
+* Build Tool: Apache Maven 3.5.2+ (Optimised backward compatibility)
+* Testing Engine: JUnit 5 (Jupiter)
+* API Client: RestAssured 5.5.0
+* Logging Engine: Log4j2
+* Reporting Dashboard: Allure Report
+
+------------------------------
+##  Project Architecture
+
+EmployeeApiTests/
+├── pom.xml                        # Fixed configuration for Maven 3.5.2 & Java 21
+└── src/
+    └── test/
+        ├── java/
+        │   └── api/
+        │       ├── config/
+        │       │   └── ApiConfig.java         # Global endpoints & configuration profiles
+        │       ├── clients/
+        │       │   └── EmployeeClient.java    # Isolated RestAssured wrappers & client logic
+        │       ├── data/
+        │       │   └── TestDataBuilder.java   # Dynamic random fake data payload engines
+        │       └── tests/
+        │           └── EmployeeCatalogTests.java # Execution suite & validation asserts
+        └── resources/
+            └── log4j2.xml                 # Log format & runtime appender layout
+
+------------------------------------------------------------
+
+## Execution & Report Inspection
+Follow these steps from the root directory (EmployeeApiTests/) to build, run, and view reports:
+## 1. Compile and Execute Tests
+Run the entire suite using Maven. This automatically generates console logs and collects reporting metrics inside the target/allure-results/ directory:
+
+mvn clean test
+
+(Note: The first execution may spend up to 60 seconds waking up the remote Render hosting container).
+## 2. Launch the HTML Interactive Dashboard
+Generate a fully styled, visual web report tracking API HTTP Requests, JSON Payload Responses, and assertion statuses:
+
+mvn allure:serve
+
+------------------------------------------------------------
+
+## Validated Test Coverage Scenarios
+The framework covers the following key automated test validations:
+
+   1. Security Layer Validation (401 Unauthorized): Ensures unauthenticated incoming queries are blocked if they lack a token.
+   2. Dynamic Entry Generation (POST /employees): Automatically provisions an administrative token, builds randomized user profiles, and captures individual profile tracking IDs.
+   3. Specific Single Target Lookup (GET /employees/{id}): Validates precise data storage match configurations.
+   4. Global Registry Verification (GET /employees): Verifies that new records appear correctly inside the central directory.
+   5. Data Profile Modification Flow (PUT /employees/{id}): Tests metadata adjustments.
+   6. Entity Purge Sequence (DELETE /employees/{id}): Deletes records and confirms removal via subsequent lookups (404 Not Found).
+
